@@ -2,6 +2,7 @@
 import csv
 import io
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -56,4 +57,5 @@ with tempfile.TemporaryDirectory() as tmp:
         raise ValueError("non-repeatable output")
     check_csv(data)
     check_rejections(data)
-    print(data.decode("ascii"), end="")
+    # Preserve the verified bytes, including native line endings.
+    sys.stdout.buffer.write(data)

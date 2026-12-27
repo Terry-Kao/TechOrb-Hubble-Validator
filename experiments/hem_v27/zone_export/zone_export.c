@@ -1,3 +1,8 @@
+/* Finite-value rejection must survive compiler optimization. */
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0) || defined(_M_FP_FAST)
+#error "zone_export requires strict finite-value checks"
+#endif
+
 #include "zone_export.h"
 #include <float.h>
 #include <locale.h>
